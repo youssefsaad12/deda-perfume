@@ -3,11 +3,12 @@ import { Link, useLocation } from 'react-router-dom'
 import { useStore } from '../context/Store'
 import { CONFIG } from '../config'
 import { findProduct } from '../data/products'
+import { ShipBar } from '../components/Overlays'
 
 const GOVS = ['القاهرة', 'الجيزة', 'الإسكندرية', 'القليوبية', 'الشرقية', 'الدقهلية', 'الغربية', 'المنوفية', 'البحيرة', 'كفر الشيخ', 'دمياط', 'بورسعيد', 'الإسماعيلية', 'السويس', 'الفيوم', 'بني سويف', 'المنيا', 'أسيوط', 'سوهاج', 'قنا', 'الأقصر', 'أسوان', 'البحر الأحمر', 'مطروح', 'الوادي الجديد', 'شمال سيناء', 'جنوب سيناء']
 
 export default function Checkout() {
-  const { t, cartLines, priceOf, formatPrice, totalOf, clearCart } = useStore()
+  const { t, cartLines, priceOf, formatPrice, totalOf, shipOf, clearCart } = useStore()
   const { state } = useLocation()
   const buyNow = state?.buyNow
   const lines = buyNow ? [{ ...buyNow, product: findProduct(buyNow.id) }] : cartLines
@@ -16,6 +17,7 @@ export default function Checkout() {
   const [done, setDone] = useState('')
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value })
   const total = totalOf(lines)
+  const ship = shipOf(lines)
 
   const submit = async (e) => {
     e.preventDefault()
@@ -27,6 +29,7 @@ export default function Checkout() {
       ...lines.map((l) => `• ${l.product.name} — ${l.ml}ml × ${l.qty}${priceOf(l.id, l.ml) != null ? ` = ${priceOf(l.id, l.ml) * l.qty} ج.م` : ''}`),
       '',
       `الإجمالي: ${total == null ? 'يتأكد مع خدمة العملاء' : formatPrice(total)}`,
+      `الشحن: ${ship.free ? 'مجاني (3 زجاجات أو أكتر)' : 'يتحدد حسب المحافظة'}`,
       `الاسم: ${f.name}`,
       `الموبايل: ${f.phone}`,
       `المحافظة: ${f.city}`,
@@ -103,6 +106,8 @@ export default function Checkout() {
               </li>
             ))}
           </ul>
+          <div className="row-between"><span>{t('shipping')}</span><b>{ship.free ? t('shipFree') : t('shipByGov')}</b></div>
+          <ShipBar ship={ship} />
           <div className="row-between total"><span>{t('total')}</span><b>{total == null ? t('priceOnOrder') : formatPrice(total)}</b></div>
         </aside>
       </div>

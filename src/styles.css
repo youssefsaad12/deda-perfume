@@ -459,3 +459,24 @@ legend { color: var(--gold); padding: 0 .5rem; font-size: .85rem; }
   .lang-btn span { display: none; }
   .assure { grid-template-columns: 1fr; }
 }
+
+/* ---- logo / offer / shipping ---- */
+.logo-mark { height: 46px; width: auto; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
+.logo-sm .logo-mark { height: 38px; }
+.hero-media img.hero-round { border-radius: 50%; aspect-ratio: 1; max-width: 520px; width: 100%; box-shadow: 0 0 0 1px var(--line), 0 0 0 12px rgba(212,175,95,.08), var(--shadow); }
+.offer { padding: 3rem 0; background: linear-gradient(135deg, #1a0f06, #3a0d10 60%, #120808); border-block: 1px solid var(--line); }
+.offer-in { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: center; }
+.offer-in > img { width: 100%; border-radius: 20px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.offer-prices { display: flex; gap: 1rem; margin: 1rem 0; }
+.offer-prices > div { flex: 1; text-align: center; padding: 1rem .5rem; border: 1px solid var(--line); border-radius: 16px; background: rgba(212,175,95,.06); }
+.offer-prices small { display: block; color: var(--gold2); letter-spacing: .1em; }
+.offer-prices b { font-family: var(--serif); font-size: 2.8rem; line-height: 1.1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.offer-prices em { font-style: normal; margin-inline-start: .3rem; color: var(--gold2); }
+.offer-text p { color: var(--muted, #bbb); margin-bottom: 1.2rem; }
+.ship-bar { margin: .4rem 0 .8rem; font-size: .88rem; }
+.ship-bar p { margin: 0 0 .4rem; color: var(--gold2); }
+.ship-bar.ok p { color: #7ddc9a; }
+.ship-track { height: 6px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; }
+.ship-track span { display: block; height: 100%; background: var(--grad); transition: width .4s; }
+.ship-bar.ok .ship-track span { background: #4fbf74; }
+@media (max-width: 900px) { .offer-in { grid-template-columns: 1fr; } }

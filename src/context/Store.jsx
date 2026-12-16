@@ -68,10 +68,16 @@ export function StoreProvider({ children }) {
     return lines.reduce((s, l) => s + priceOf(l.id, l.ml) * l.qty, 0)
   }
 
+  const shipOf = (lines) => {
+    const n = lines.reduce((s, l) => s + l.qty, 0)
+    const need = Math.max(0, CONFIG.freeShippingQty - n)
+    return { count: n, free: need === 0, need }
+  }
+
   const value = {
     lang, setLang, t, tr, cart, cartLines, cartCount, addToCart, setQty, removeFromCart, clearCart,
     wishlist, toggleWish, cartOpen, setCartOpen, searchOpen, setSearchOpen, toast, notify,
-    priceOf, formatPrice, totalOf,
+    priceOf, formatPrice, totalOf, shipOf,
   }
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>
 }

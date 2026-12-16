@@ -5,10 +5,22 @@ import { CONFIG } from '../config'
 import { PRODUCTS } from '../data/products'
 import { CloseIcon, InstagramIcon, SearchIcon, WhatsappIcon } from './Icons'
 
+export function ShipBar({ ship }) {
+  const { t } = useStore()
+  const pct = Math.min(100, (ship.count / CONFIG.freeShippingQty) * 100)
+  return (
+    <div className={`ship-bar ${ship.free ? 'ok' : ''}`}>
+      <p>{ship.free ? t('shipUnlocked') : t('shipMore')(ship.need)}</p>
+      <div className="ship-track"><span style={{ width: pct + '%' }} /></div>
+    </div>
+  )
+}
+
 export function CartDrawer() {
-  const { t, cartLines, cartOpen, setCartOpen, setQty, removeFromCart, priceOf, formatPrice, totalOf } = useStore()
+  const { t, cartLines, cartOpen, setCartOpen, setQty, removeFromCart, priceOf, formatPrice, totalOf, shipOf } = useStore()
   const nav = useNavigate()
   const total = totalOf(cartLines)
+  const ship = shipOf(cartLines)
   return (
     <>
       <div className={`drawer-backdrop ${cartOpen ? 'open' : ''}`} onClick={() => setCartOpen(false)} />
@@ -45,6 +57,7 @@ export function CartDrawer() {
               })}
             </ul>
             <div className="cart-foot">
+              <ShipBar ship={ship} />
               <div className="row-between"><span>{t('subtotal')}</span><b>{total == null ? t('priceOnOrder') : formatPrice(total)}</b></div>
               <button className="btn btn-gold btn-block" onClick={() => { setCartOpen(false); nav('/checkout') }}>{t('checkout')}</button>
               <button className="btn btn-outline btn-block" onClick={() => setCartOpen(false)}>{t('continueShopping')}</button>

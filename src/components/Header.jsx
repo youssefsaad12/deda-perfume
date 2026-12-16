@@ -4,12 +4,12 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useStore } from '../context/Store'
 import { CONFIG } from '../config'
 import { COLLECTIONS, FAMILIES } from '../data/products'
-import { BagIcon, Butterfly, ChevronIcon, CloseIcon, GlobeIcon, HeartIcon, MenuIcon, SearchIcon } from './Icons'
+import { BagIcon, ChevronIcon, CloseIcon, GlobeIcon, HeartIcon, MenuIcon, SearchIcon } from './Icons'
 
 export function Logo({ small }) {
   return (
     <Link to="/" className={`logo ${small ? 'logo-sm' : ''}`} aria-label="DEDA Perfume">
-      <Butterfly size={small ? 30 : 38} />
+      <img src={BASE + 'images/logo-mark.png'} alt="" className="logo-mark" />
       <span className="logo-text">
         <b>DEDA</b>
         <small>Perfume</small>

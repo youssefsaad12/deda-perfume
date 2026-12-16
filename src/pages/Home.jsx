@@ -61,7 +61,7 @@ export default function Home() {
           </div>
           <div className="hero-media">
             <div className="hero-glow" />
-            <img src={BASE + 'images/bottle-spray.webp'} alt="DEDA Perfume" />
+            <img src={BASE + 'images/brand-model.webp'} alt="DEDA Perfume" className="hero-round" />
           </div>
         </div>
       </section>
@@ -72,6 +72,22 @@ export default function Home() {
           {[[BottleIcon, 'perk1'], [DiamondIcon, 'perk2'], [SparkIcon, 'perk3'], [GiftIcon, 'perk4']].map(([I, k]) => (
             <div key={k} className="perk"><I size={34} /><div><b>{t(k)}</b><span>{t(k + 'd')}</span></div></div>
           ))}
+        </div>
+      </section>
+
+      {/* OFFER */}
+      <section className="offer">
+        <div className="container offer-in">
+          <img src={BASE + 'images/offer.webp'} alt={t('offerTitle')} loading="lazy" />
+          <div className="offer-text">
+            <span className="eyebrow">{t('offerTitle')}</span>
+            <div className="offer-prices">
+              <div><small>50ml</small><b>300</b><em>{lang === 'ar' ? 'ج.م' : 'EGP'}</em></div>
+              <div><small>100ml</small><b>500</b><em>{lang === 'ar' ? 'ج.م' : 'EGP'}</em></div>
+            </div>
+            <p>{t('offerText')}</p>
+            <Link to="/shop" className="btn btn-gold">{t('offerCta')}</Link>
+          </div>
         </div>
       </section>
 
