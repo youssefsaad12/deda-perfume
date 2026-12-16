@@ -19,7 +19,20 @@ export default function Checkout() {
   const total = totalOf(lines)
   const ship = shipOf(lines)
 
-  const submit = async (e) => {
+  const igUrl = `https://ig.me/m/${CONFIG.instagramHandle}`
+  const [copied, setCopied] = useState(false)
+  const copyMsg = (text) => {
+    const fallback = () => {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '')
+      ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select()
+      try { document.execCommand('copy') } catch { /* ignore */ }
+      ta.remove()
+    }
+    try { navigator.clipboard.writeText(text).catch(fallback) } catch { fallback() }
+    setCopied(true)
+  }
+
+  const submit = (e) => {
     e.preventDefault()
     if (!f.name.trim() || !/^[0-9+\s]{10,15}$/.test(f.phone.trim()) || !f.city || !f.address.trim()) return setErr(t('required'))
     setErr('')
@@ -39,14 +52,10 @@ export default function Checkout() {
       f.notes ? `ملاحظات: ${f.notes}` : '',
     ].filter(Boolean).join('\n')
 
-    if (CONFIG.whatsapp) {
-      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank')
-      setDone(t('orderSentWa'))
-    } else {
-      try { await navigator.clipboard.writeText(msg) } catch { /* ignore */ }
-      window.open(`https://ig.me/m/${CONFIG.instagramHandle}`, '_blank')
-      setDone(t('orderSentIg'))
-    }
+    // انستجرام مش بيسمح نكتب الرسالة جوه الشات تلقائي، فبننسخها ونفتح الشات والعميل يعمل لصق وإرسال
+    copyMsg(msg)
+    window.open(igUrl, '_blank')
+    setDone(msg)
     if (!buyNow) clearCart()
   }
 
@@ -54,9 +63,16 @@ export default function Checkout() {
     return (
       <section className="section"><div className="container narrow center-col">
         <div className="done-ic">✓</div>
-        <h1>{t('checkout')}</h1>
-        <p>{done}</p>
-        <Link to="/shop" className="btn btn-gold">{t('continueShopping')}</Link>
+        <h1>{t('orderReady')}</h1>
+        <ol className="ig-steps">
+          <li>{t('igStep1')}</li>
+          <li>{t('igStep2')}</li>
+          <li>{t('igStep3')}</li>
+        </ol>
+        <a href={igUrl} target="_blank" rel="noreferrer" className="btn btn-gold btn-lg" onClick={() => copyMsg(done)}>{t('openIgChat')}</a>
+        <button type="button" className="btn btn-outline" onClick={() => copyMsg(done)}>{copied ? t('copiedAgain') : t('copyOrder')}</button>
+        <pre className="order-msg" dir="rtl">{done}</pre>
+        <Link to="/shop" className="link-btn">{t('continueShopping')}</Link>
       </div></section>
     )
   }
@@ -93,7 +109,7 @@ export default function Checkout() {
             <label className="check"><input type="radio" name="pay" value="instapay" checked={f.pay === 'instapay'} onChange={set('pay')} /> {t('instapay')}</label>
           </fieldset>
           {err && <p className="err">{err}</p>}
-          <button className="btn btn-gold btn-lg btn-block">{t('placeOrder')} — {t('orderVia')} {CONFIG.whatsapp ? 'WhatsApp' : 'Instagram'}</button>
+          <button className="btn btn-gold btn-lg btn-block">{t('placeOrder')} — {t('orderVia')} Instagram</button>
         </form>
         <aside className="co-summary">
           <h3>{t('orderSummary')}</h3>
