@@ -54,7 +54,7 @@ export default function Home() {
               <Link to="/quiz" className="btn btn-outline btn-lg">✨ {t('heroCta2')}</Link>
             </div>
             <div className="hero-stats">
-              <div><b>40+</b><span>{lang === 'ar' ? 'ريحة' : 'Scents'}</span></div>
+              <div><b>55+</b><span>{lang === 'ar' ? 'ريحة' : 'Scents'}</span></div>
               <div><b>50 / 100</b><span>ml</span></div>
               <div><b>★ 5.0</b><span>{lang === 'ar' ? 'تقييم العملاء' : 'Customer rating'}</span></div>
             </div>
@@ -185,6 +185,20 @@ export default function Home() {
             <p>{t('storyText')}</p>
             <div className="pills"><span>High quality oils</span><span>Expertly blended</span><span>Made with love</span></div>
             <Link to="/about" className="link-gold">{t('about')} →</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* MENUS */}
+      <section className="section">
+        <div className="container">
+          <SectionHead eyebrow="DEDA MENU" title={t('menuTitle')} sub={t('menuSub')} />
+          <div className="menus">
+            {['menu-women', 'menu-men', 'collage'].map((n) => (
+              <button key={n} className="menu-card" onClick={() => setShot(BASE + 'images/' + n + '.webp')}>
+                <img src={BASE + 'images/' + n + '.webp'} alt={t('menuTitle')} loading="lazy" />
+              </button>
+            ))}
           </div>
         </div>
       </section>

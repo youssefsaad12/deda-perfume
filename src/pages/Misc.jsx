@@ -110,7 +110,7 @@ export function About() {
       </section>
       <section className="section section-dark">
         <div className="container stats">
-          <div><b>40+</b><span>{ar ? 'ريحة' : 'Scents'}</span></div>
+          <div><b>55+</b><span>{ar ? 'ريحة' : 'Scents'}</span></div>
           <div><b>12h+</b><span>{ar ? 'ثبات' : 'Longevity'}</span></div>
           <div><b>27</b><span>{ar ? 'محافظة بنوصلها' : 'Governorates delivered'}</span></div>
           <div><b>♡</b><span>{ar ? 'عملاء سعداء' : 'Happy customers'}</span></div>

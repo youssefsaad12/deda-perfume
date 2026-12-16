@@ -9,7 +9,7 @@ import { BagIcon, ChevronIcon, CloseIcon, GlobeIcon, HeartIcon, MenuIcon, Search
 export function Logo({ small }) {
   return (
     <Link to="/" className={`logo ${small ? 'logo-sm' : ''}`} aria-label="DEDA Perfume">
-      <img src={BASE + 'images/logo-mark.png'} alt="" className="logo-mark" />
+      <img src={BASE + 'images/logo-round.png'} alt="" className="logo-mark" />
       <span className="logo-text">
         <b>DEDA</b>
         <small>Perfume</small>

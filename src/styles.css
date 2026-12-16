@@ -461,8 +461,8 @@ legend { color: var(--gold); padding: 0 .5rem; font-size: .85rem; }
 }
 
 /* ---- logo / offer / shipping ---- */
-.logo-mark { height: 46px; width: auto; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
-.logo-sm .logo-mark { height: 38px; }
+.logo-mark { height: 48px; width: 48px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); box-shadow: 0 0 0 3px rgba(212,175,95,.15); }
+.logo-sm .logo-mark { height: 40px; width: 40px; }
 .hero-media img.hero-round { border-radius: 50%; aspect-ratio: 1; max-width: 520px; width: 100%; box-shadow: 0 0 0 1px var(--line), 0 0 0 12px rgba(212,175,95,.08), var(--shadow); }
 .offer { padding: 3rem 0; background: linear-gradient(135deg, #1a0f06, #3a0d10 60%, #120808); border-block: 1px solid var(--line); }
 .offer-in { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: center; }
@@ -480,3 +480,8 @@ legend { color: var(--gold); padding: 0 .5rem; font-size: .85rem; }
 .ship-track span { display: block; height: 100%; background: var(--grad); transition: width .4s; }
 .ship-bar.ok .ship-track span { background: #4fbf74; }
 @media (max-width: 900px) { .offer-in { grid-template-columns: 1fr; } }
+.menus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.menu-card { padding: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #000; cursor: zoom-in; aspect-ratio: 4/5; }
+.menu-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .7s; }
+.menu-card:hover img { transform: scale(1.04); }
+@media (max-width: 900px) { .menus { grid-template-columns: 1fr 1fr; } .menus .menu-card:last-child { grid-column: 1 / -1; aspect-ratio: 2/3; } }
