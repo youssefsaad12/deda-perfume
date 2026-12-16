@@ -1,0 +1,279 @@
+import { BASE } from '../config'
+// =====================================================================
+//  DEDA Perfume — بيانات البرفانات
+//  عشان تحط الأسعار: غيّر price: null لرقم، مثلًا price: 450
+//  أي حجم سعره null هيظهر عليه "السعر قريبًا" وزرار الطلب هيبقى استفسار.
+//  الصور موجودة في public/images — تقدر تبدّل أي صورة باسم ملف تاني.
+//  النوتس دي مبدئية، عدّلها براحتك.
+// =====================================================================
+
+export const SIZES = [
+  { ml: 50, price: null },
+  { ml: 100, price: null },
+]
+
+// المجموعات (Collections)
+export const COLLECTIONS = [
+  { id: 'for-her', name: { en: 'For Her', ar: 'للهوانم' }, image: BASE + 'images/elegant-girl.webp', tagline: { en: 'Soft, sweet & unforgettable', ar: 'ناعمة، حلوة، ومتتنسيش' } },
+  { id: 'for-him', name: { en: 'For Him', ar: 'للرجالة' }, image: BASE + 'images/black-lexus.webp', tagline: { en: 'Bold presence, lasting trail', ar: 'هيبة وثبات وفوحان' } },
+  { id: 'ready-to-glow', name: { en: 'Ready to Glow', ar: 'الكوليكشن الجديد' }, image: BASE + 'images/signature.webp', tagline: { en: 'Our newest collection', ar: 'أحدث روايحنا' } },
+  { id: 'inspired', name: { en: 'Inspired Icons', ar: 'مستوحاة من العالمية' }, image: BASE + 'images/inspired-collection.webp', tagline: { en: 'Inspired by the scents you love', ar: 'مستوحاة من الروايح اللي بتحبها' } },
+  { id: 'oud', name: { en: 'Oud & Oriental', ar: 'عود وشرقي' }, image: BASE + 'images/bottle-classic.webp', tagline: { en: 'Warm, deep & luxurious', ar: 'دافي وعميق وفخم' } },
+]
+
+// أنواع الروايح (Categories)
+export const FAMILIES = [
+  { id: 'sweet', name: { en: 'Sweet & Gourmand', ar: 'حلوة (جورماند)' }, icon: '🍬' },
+  { id: 'floral', name: { en: 'Floral', ar: 'ورود وزهور' }, icon: '🌸' },
+  { id: 'fruity', name: { en: 'Fruity', ar: 'فواكه' }, icon: '🍓' },
+  { id: 'oriental', name: { en: 'Oud & Amber', ar: 'شرقي وعود' }, icon: '🪵' },
+  { id: 'fresh', name: { en: 'Fresh & Aquatic', ar: 'منعشة' }, icon: '🌊' },
+  { id: 'woody', name: { en: 'Woody', ar: 'خشبية' }, icon: '🌲' },
+]
+
+const p = (o) => ({ sizes: SIZES.map((s) => ({ ...s })), badges: [], collections: [], ...o })
+
+export const PRODUCTS = [
+  // ------------------------- FOR HER -------------------------
+  p({
+    id: 'coconut', name: 'Coconut Passion', inspiredBy: "Coconut Passion — Victoria's Secret",
+    gender: 'her', family: 'sweet', image: BASE + 'images/coconut-bottle.webp', gallery: [BASE + 'images/coconut-poster.webp'],
+    notes: { top: ['Juicy Fruits', 'Coconut Milk'], heart: ['Coconut', 'Frangipani'], base: ['Warm Vanilla', 'Musk'] },
+    tagline: { en: 'Escape to paradise — coconut, juicy fruits & warm vanilla.', ar: 'هروب للجنة… جوز هند وفواكه وفانيليا دافية، لأيام الشمس والليالي الدهبي.' },
+    badges: ['best'], collections: ['for-her', 'ready-to-glow'],
+  }),
+  p({
+    id: 'candy-love', name: 'Candy Love', gender: 'her', family: 'sweet', image: BASE + 'images/elegant-girl.webp',
+    notes: { top: ['Strawberry', 'Candy'], heart: ['Praline', 'Pink Flowers'], base: ['Vanilla', 'Musk'] },
+    tagline: { en: 'Playful, sugary and irresistible.', ar: 'ريحة حلوة ودلّوعة، زي الكاندي.' },
+    badges: ['best'], collections: ['for-her', 'ready-to-glow'],
+  }),
+  p({
+    id: 'oud-bouquet', name: 'Oud Bouquet', gender: 'her', family: 'oriental', image: BASE + 'images/bottle-classic.webp',
+    notes: { top: ['Saffron', 'Rose'], heart: ['Oud', 'Bouquet of Flowers'], base: ['Amber', 'Musk'] },
+    tagline: { en: 'A bouquet of roses wrapped in precious oud.', ar: 'بوكيه ورد ملفوف في عود فاخر.' },
+    badges: ['best'], collections: ['for-her', 'ready-to-glow', 'oud'],
+  }),
+  p({
+    id: 'khamra', name: 'Khamra', inspiredBy: 'Khamrah — Lattafa', gender: 'her', family: 'oriental', image: BASE + 'images/signature.webp',
+    notes: { top: ['Cinnamon', 'Bergamot'], heart: ['Dates', 'Praline'], base: ['Tonka', 'Vanilla', 'Oud'] },
+    tagline: { en: 'Warm spices, dates and praline — pure addiction.', ar: 'قرفة وتمر وبرالين… ريحة تدمن عليها.' },
+    badges: ['best'], collections: ['for-her', 'oud'],
+  }),
+  p({
+    id: 'crazy-love', name: 'Crazy Love', gender: 'her', family: 'sweet', image: BASE + 'images/bottle-hand.webp',
+    notes: { top: ['Red Berries', 'Pink Pepper'], heart: ['Rose', 'Jasmine'], base: ['Vanilla', 'Caramel'] },
+    tagline: { en: 'Fall in love with every spray.', ar: 'هتحبيها من أول رشة.' },
+    collections: ['for-her', 'ready-to-glow'],
+  }),
+  p({
+    id: 'burberry-her', name: 'Burberry Her', inspiredBy: 'Burberry Her — Burberry', gender: 'her', family: 'fruity', image: BASE + 'images/model-blue.webp',
+    notes: { top: ['Strawberry', 'Raspberry', 'Blackberry'], heart: ['Jasmine', 'Violet'], base: ['Musk', 'Vanilla'] },
+    tagline: { en: 'A burst of red berries with a soft musky trail.', ar: 'فواكه حمرا وريحة مسك ناعمة.' },
+    collections: ['for-her', 'ready-to-glow', 'inspired'],
+  }),
+  p({
+    id: 'black-opium', name: 'Black Opium', inspiredBy: 'Black Opium — YSL', gender: 'her', family: 'sweet', image: BASE + 'images/signature.webp',
+    notes: { top: ['Pear', 'Pink Pepper'], heart: ['Coffee', 'Jasmine'], base: ['Vanilla', 'Patchouli'] },
+    tagline: { en: 'Coffee, vanilla and white flowers — the night scent.', ar: 'قهوة وفانيليا وورد أبيض… ريحة السهرة.' },
+    badges: ['best'], collections: ['for-her', 'ready-to-glow', 'inspired'],
+  }),
+  p({
+    id: 'caramel', name: 'Caramel', gender: 'her', family: 'sweet', image: BASE + 'images/summer-sale.webp',
+    notes: { top: ['Caramel', 'Milk'], heart: ['Praline', 'Almond'], base: ['Vanilla', 'Tonka'] },
+    tagline: { en: 'Golden caramel melting on warm skin.', ar: 'كراميل دهبي بيدوب على البشرة.' },
+    collections: ['for-her', 'ready-to-glow'],
+  }),
+  p({
+    id: 'wesal', name: 'Wesal', gender: 'her', family: 'floral', image: BASE + 'images/elegant-girl.webp',
+    notes: { top: ['White Flowers', 'Bergamot'], heart: ['Jasmine', 'Gardenia'], base: ['White Musk', 'Amber'] },
+    tagline: { en: 'Soft white flowers with an elegant oriental touch.', ar: 'ورد أبيض ناعم بلمسة شرقية راقية.' },
+    collections: ['for-her', 'ready-to-glow'],
+  }),
+  p({
+    id: 'money-sparkle', name: 'Money Sparkle', gender: 'her', family: 'fruity', image: BASE + 'images/bottle-spray.webp',
+    notes: { top: ['Pear', 'Mandarin'], heart: ['Peony', 'Freesia'], base: ['Musk', 'Sugar'] },
+    tagline: { en: 'Bright, sparkling and full of confidence.', ar: 'ريحة لامعة ومليانة ثقة.' },
+    collections: ['for-her', 'ready-to-glow'],
+  }),
+  p({
+    id: 'narciso', name: 'Narciso', inspiredBy: 'For Her — Narciso Rodriguez', gender: 'her', family: 'floral', image: BASE + 'images/box-50ml.webp',
+    notes: { top: ['Rose', 'Peach'], heart: ['Musk'], base: ['Amber', 'Patchouli'] },
+    tagline: { en: 'Clean, sensual musk — your skin but better.', ar: 'مسك نضيف وأنثوي، زي ريحة بشرتك بس أحلى.' },
+    collections: ['for-her', 'ready-to-glow', 'inspired'],
+  }),
+  p({
+    id: 'la-vie-est-belle', name: 'La Vie Est Belle', inspiredBy: 'La Vie Est Belle — Lancôme', gender: 'her', family: 'sweet', image: BASE + 'images/model-blue.webp',
+    notes: { top: ['Pear', 'Blackcurrant'], heart: ['Iris', 'Jasmine'], base: ['Praline', 'Vanilla', 'Patchouli'] },
+    tagline: { en: 'Iris and praline — a sweet declaration of happiness.', ar: 'إيريس وبرالين… ريحة السعادة.' },
+    badges: ['best'], collections: ['for-her', 'ready-to-glow', 'inspired'],
+  }),
+  p({
+    id: 'burberry-body', name: 'Burberry Body', inspiredBy: 'Body — Burberry', gender: 'her', family: 'floral', image: BASE + 'images/bottle-hand.webp',
+    notes: { top: ['Peach', 'Green Notes'], heart: ['Rose', 'Freesia'], base: ['Sandalwood', 'Cashmere', 'Vanilla'] },
+    tagline: { en: 'Soft peach and rose wrapped in cashmere.', ar: 'خوخ وورد ملفوفين في كشمير.' },
+    collections: ['for-her', 'ready-to-glow', 'inspired'],
+  }),
+  p({
+    id: 'very-sexy-now', name: 'Very Sexy Now', inspiredBy: "Very Sexy Now — Victoria's Secret", gender: 'her', family: 'fruity', image: BASE + 'images/summer-sale.webp',
+    notes: { top: ['Pineapple', 'Coconut'], heart: ['Peach', 'White Flowers'], base: ['Musk', 'Woods'] },
+    tagline: { en: 'Tropical, sunny and daring.', ar: 'ريحة صيفية استوائية وجريئة.' },
+    collections: ['for-her', 'ready-to-glow', 'inspired'],
+  }),
+  p({
+    id: 'rose-vanilla', name: 'Rose Vanilla', gender: 'her', family: 'floral', image: BASE + 'images/elegant-girl.webp',
+    notes: { top: ['Rose Petals'], heart: ['Damask Rose', 'Peony'], base: ['Vanilla', 'Musk'] },
+    tagline: { en: 'Velvet roses on a bed of vanilla.', ar: 'ورد بلدي على فانيليا ناعمة.' },
+    collections: ['for-her', 'ready-to-glow'],
+  }),
+  p({
+    id: 'libre', name: 'Libre', inspiredBy: 'Libre — YSL', gender: 'her', family: 'floral', image: BASE + 'images/signature.webp',
+    notes: { top: ['Lavender', 'Mandarin'], heart: ['Orange Blossom', 'Jasmine'], base: ['Vanilla', 'Musk', 'Cedar'] },
+    tagline: { en: 'Lavender and orange blossom — free and fearless.', ar: 'لافندر وزهر برتقال… حرية وثقة.' },
+    collections: ['for-her', 'ready-to-glow', 'inspired'],
+  }),
+  p({
+    id: 'si', name: 'Sì', inspiredBy: 'Sì — Giorgio Armani', gender: 'her', family: 'fruity', image: BASE + 'images/bottle-hand.webp',
+    notes: { top: ['Blackcurrant'], heart: ['Rose', 'Freesia'], base: ['Vanilla', 'Patchouli', 'Woods'] },
+    tagline: { en: 'Blackcurrant nectar with a modern chypre soul.', ar: 'كشمش أسود وفانيليا بأناقة عصرية.' },
+    collections: ['for-her', 'ready-to-glow', 'inspired'],
+  }),
+  p({
+    id: 'coco-vanilla', name: 'Coco Vanilla', gender: 'her', family: 'sweet', image: BASE + 'images/coconut-bottle.webp',
+    notes: { top: ['Coconut'], heart: ['Vanilla Orchid'], base: ['Vanilla Bean', 'Sandalwood'] },
+    tagline: { en: 'Creamy coconut meets rich vanilla.', ar: 'جوز هند كريمي مع فانيليا غنية.' },
+    collections: ['for-her', 'ready-to-glow'],
+  }),
+  p({
+    id: 'chance-eau-tendre', name: 'Chance Eau Tendre', inspiredBy: 'Chance Eau Tendre — Chanel', gender: 'her', family: 'fresh', image: BASE + 'images/model-blue.webp',
+    notes: { top: ['Grapefruit', 'Quince'], heart: ['Jasmine', 'Hyacinth'], base: ['White Musk', 'Iris'] },
+    tagline: { en: 'Fresh, tender and luminous.', ar: 'منعشة وناعمة ومنورة.' },
+    collections: ['for-her', 'inspired'],
+  }),
+  p({
+    id: 'good-girl', name: 'Good Girl', inspiredBy: 'Good Girl — Carolina Herrera', gender: 'her', family: 'oriental', image: BASE + 'images/signature.webp',
+    notes: { top: ['Almond', 'Coffee'], heart: ['Tuberose', 'Jasmine'], base: ['Tonka', 'Cocoa'] },
+    tagline: { en: "It's so good to be bad.", ar: 'جرأة وأنوثة في زجاجة.' },
+    badges: ['best'], collections: ['for-her', 'inspired'],
+  }),
+  p({
+    id: 'yara-elixir', name: 'Yara Elixir', inspiredBy: 'Yara Elixir — Lattafa', gender: 'her', family: 'sweet', image: BASE + 'images/elegant-girl.webp',
+    notes: { top: ['Red Fruits'], heart: ['Orchid', 'Heliotrope'], base: ['Vanilla', 'Musk'] },
+    tagline: { en: 'Creamy, fruity and dreamy.', ar: 'كريمي وفواكه وحالمة.' },
+    collections: ['for-her', 'inspired'],
+  }),
+  p({
+    id: 'miss-lavern', name: 'Miss Lavern', inspiredBy: 'Mon Paris — YSL', gender: 'her', family: 'fruity', image: BASE + 'images/bottle-hand.webp',
+    notes: { top: ['Strawberry', 'Raspberry', 'Pear'], heart: ['Datura', 'Jasmine'], base: ['Patchouli', 'White Musk'] },
+    tagline: { en: 'A love story in Paris.', ar: 'قصة حب في باريس.' },
+    collections: ['for-her', 'inspired'],
+  }),
+  p({
+    id: 'scandal-intense', name: 'Scandal Intense', inspiredBy: 'Scandal — Jean Paul Gaultier', gender: 'her', family: 'sweet', image: BASE + 'images/summer-sale.webp',
+    notes: { top: ['Blood Orange'], heart: ['Honey', 'Gardenia'], base: ['Beeswax', 'Patchouli'] },
+    tagline: { en: 'Honey-sweet and boldly seductive.', ar: 'عسل وجرأة وأنوثة.' },
+    collections: ['for-her', 'inspired'],
+  }),
+  p({
+    id: 'little-black-dress', name: 'Little Black Dress', inspiredBy: 'Little Black Dress — Avon', gender: 'her', family: 'floral', image: BASE + 'images/bottle-classic.webp',
+    notes: { top: ['Pink Pepper', 'Plum'], heart: ['Magnolia', 'Rose'], base: ['Woods', 'Musk'] },
+    tagline: { en: 'Timeless elegance for every evening.', ar: 'أناقة كلاسيك لكل سهرة.' },
+    collections: ['for-her', 'inspired'],
+  }),
+  p({
+    id: '212-vip', name: '212 VIP', inspiredBy: '212 VIP — Carolina Herrera', gender: 'her', family: 'sweet', image: BASE + 'images/bottle-spray.webp',
+    notes: { top: ['Passion Fruit', 'Rum'], heart: ['Gardenia'], base: ['Vanilla', 'Musk'] },
+    tagline: { en: 'The party never stops.', ar: 'ريحة البارتي.' },
+    collections: ['for-her', 'inspired'],
+  }),
+  p({
+    id: 'jadore', name: "J'adore", inspiredBy: "J'adore — Dior", gender: 'her', family: 'floral', image: BASE + 'images/model-blue.webp',
+    notes: { top: ['Pear', 'Bergamot'], heart: ['Ylang-Ylang', 'Jasmine', 'Rose'], base: ['Musk', 'Vanilla'] },
+    tagline: { en: 'A golden bouquet of the finest flowers.', ar: 'بوكيه ورد دهبي من أفخم الزهور.' },
+    collections: ['for-her', 'inspired'],
+  }),
+  p({
+    id: 'olympia-absolu', name: 'Olympia Absolu', inspiredBy: 'Olympéa — Paco Rabanne', gender: 'her', family: 'oriental', image: BASE + 'images/bottle-spray.webp',
+    notes: { top: ['Mandarin', 'Water Jasmine'], heart: ['Ginger Flower'], base: ['Salted Vanilla', 'Sandalwood'] },
+    tagline: { en: 'Salty vanilla for a modern goddess.', ar: 'فانيليا مملحة لإلهة عصرية.' },
+    collections: ['for-her', 'inspired'],
+  }),
+  p({
+    id: 'bombshell', name: 'Bombshell', inspiredBy: "Bombshell — Victoria's Secret", gender: 'her', family: 'fruity', image: BASE + 'images/elegant-girl.webp',
+    notes: { top: ['Passion Fruit', 'Grapefruit'], heart: ['Peony', 'Vanilla Orchid'], base: ['Musk', 'Woods'] },
+    tagline: { en: 'Fresh, flirty and fabulous.', ar: 'منعشة ودلّوعة وواثقة.' },
+    collections: ['for-her', 'inspired'],
+  }),
+  p({
+    id: 'flora-gardenia', name: 'Flora Gorgeous Gardenia', inspiredBy: 'Flora Gorgeous Gardenia — Gucci', gender: 'her', family: 'floral', image: BASE + 'images/bottle-hand.webp',
+    notes: { top: ['Pear', 'Red Berries'], heart: ['Gardenia', 'Jasmine'], base: ['Brown Sugar', 'Patchouli'] },
+    tagline: { en: 'A garden of white gardenias.', ar: 'جنينة جاردينيا بيضا.' },
+    collections: ['for-her', 'inspired'],
+  }),
+  p({
+    id: 'si-passione', name: 'Sì Passione', inspiredBy: 'Sì Passione — Giorgio Armani', gender: 'her', family: 'fruity', image: BASE + 'images/signature.webp',
+    notes: { top: ['Blackcurrant', 'Pear', 'Pink Pepper'], heart: ['Rose', 'Heliotrope'], base: ['Vanilla', 'Cedar'] },
+    tagline: { en: 'Red, intense and passionate.', ar: 'حمرا وقوية ومليانة شغف.' },
+    collections: ['for-her', 'inspired'],
+  }),
+
+  // ------------------------- UNISEX -------------------------
+  p({
+    id: 'megamare', name: 'Megamare', inspiredBy: 'Megamare — Orto Parisi', gender: 'unisex', family: 'fresh', image: BASE + 'images/winter.webp',
+    notes: { top: ['Sea Notes', 'Citrus'], heart: ['Seaweed'], base: ['Ambergris', 'Musk'] },
+    tagline: { en: 'The power of the deep ocean.', ar: 'قوة البحر في زجاجة.' },
+    collections: ['inspired'],
+  }),
+
+  // ------------------------- FOR HIM -------------------------
+  p({
+    id: 'black-lexus', name: 'Black Lexus', gender: 'him', family: 'oriental', image: BASE + 'images/black-lexus.webp',
+    notes: { top: ['Black Pepper', 'Bergamot'], heart: ['Leather', 'Oud'], base: ['Amber', 'Woods'] },
+    tagline: { en: 'Different by DEDA — luxury blend, strong presence.', ar: 'ثبات عالي • فوحان قوي • هيبة.' },
+    badges: ['best', 'new'], collections: ['for-him', 'oud'],
+  }),
+  p({
+    id: 'dunhill', name: 'Dunhill', inspiredBy: 'Desire — Dunhill', gender: 'him', family: 'woody', image: BASE + 'images/bottle-classic.webp',
+    notes: { top: ['Apple', 'Bergamot'], heart: ['Rose', 'Patchouli'], base: ['Vanilla', 'Musk', 'Teak'] },
+    tagline: { en: 'A classic of confidence.', ar: 'كلاسيك الثقة والجاذبية.' },
+    collections: ['for-him', 'inspired'],
+  }),
+  p({
+    id: 'bleu-de-chanel', name: 'Bleu de Chanel', inspiredBy: 'Bleu de Chanel — Chanel', gender: 'him', family: 'woody', image: BASE + 'images/winter.webp',
+    notes: { top: ['Grapefruit', 'Lemon', 'Mint'], heart: ['Ginger', 'Jasmine'], base: ['Incense', 'Cedar', 'Sandalwood'] },
+    tagline: { en: 'Fresh, woody and effortlessly elegant.', ar: 'منعش وخشبي وأنيق من غير مجهود.' },
+    badges: ['best'], collections: ['for-him', 'inspired'],
+  }),
+  p({
+    id: 'bad-boy', name: 'Bad Boy', inspiredBy: 'Bad Boy — Carolina Herrera', gender: 'him', family: 'oriental', image: BASE + 'images/bottle-spray.webp',
+    notes: { top: ['Black Pepper', 'Bergamot'], heart: ['Cedar', 'Sage'], base: ['Tonka', 'Cocoa'] },
+    tagline: { en: 'Dark, spicy and magnetic.', ar: 'غامق وحار وجذاب.' },
+    collections: ['for-him', 'inspired'],
+  }),
+  p({
+    id: 'oud-kalimat', name: 'Oud Kalimat', inspiredBy: 'Kalemat — Arabian Oud', gender: 'him', family: 'oriental', image: BASE + 'images/bottle-classic.webp',
+    notes: { top: ['Berries', 'Cardamom'], heart: ['Honey', 'Amber'], base: ['Oud', 'Musk', 'Woods'] },
+    tagline: { en: 'Honeyed oud with a royal trail.', ar: 'عود بالعسل وريحة ملكية.' },
+    badges: ['best'], collections: ['for-him', 'oud', 'inspired'],
+  }),
+  p({
+    id: 'jaguar-green', name: 'Jaguar Green', inspiredBy: 'Jaguar Classic Green — Jaguar', gender: 'him', family: 'fresh', image: BASE + 'images/winter.webp',
+    notes: { top: ['Green Apple', 'Bergamot'], heart: ['Lavender', 'Geranium'], base: ['Vetiver', 'Musk'] },
+    tagline: { en: 'Green, crisp and energetic.', ar: 'منعش وأخضر ومليان طاقة.' },
+    collections: ['for-him', 'inspired'],
+  }),
+  p({
+    id: 'jaguar-black', name: 'Jaguar Black', inspiredBy: 'Jaguar Classic Black — Jaguar', gender: 'him', family: 'woody', image: BASE + 'images/bottle-spray.webp',
+    notes: { top: ['Green Apple', 'Mandarin'], heart: ['Cardamom', 'Tea'], base: ['Sandalwood', 'Vetiver'] },
+    tagline: { en: 'Smooth, modern and refined.', ar: 'ناعم وعصري وراقي.' },
+    collections: ['for-him', 'inspired'],
+  }),
+  p({
+    id: 'amr-diab', name: 'Amr Diab', gender: 'him', family: 'woody', image: BASE + 'images/bottle-classic.webp',
+    notes: { top: ['Citrus', 'Lavender'], heart: ['Spices'], base: ['Woods', 'Musk'] },
+    tagline: { en: 'The legendary Egyptian favorite.', ar: 'الريحة المصرية الأسطورية.' },
+    collections: ['for-him'],
+  }),
+]
+
+export const findProduct = (id) => PRODUCTS.find((x) => x.id === id)
