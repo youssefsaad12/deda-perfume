@@ -166,10 +166,10 @@ export default function Home() {
 
       {/* HER / HIM */}
       <section className="split">
-        <Link to="/shop?gender=her" className="split-card" style={{ backgroundImage: `url(${BASE}images/elegant-girl.webp)` }}>
+        <Link to="/shop?gender=her" className="split-card" style={{ backgroundImage: `url(${BASE}images/cat-women.webp)` }}>
           <div><span className="script">For Every</span><h3>Elegant Girl</h3><em>{t('forHer')} →</em></div>
         </Link>
-        <Link to="/shop?gender=him" className="split-card" style={{ backgroundImage: `url(${BASE}images/black-lexus.webp)` }}>
+        <Link to="/shop?gender=him" className="split-card" style={{ backgroundImage: `url(${BASE}images/cat-men.webp)` }}>
           <div><span className="script">Follow to be</span><h3>Unique</h3><em>{t('forHim')} →</em></div>
         </Link>
       </section>

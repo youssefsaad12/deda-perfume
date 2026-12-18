@@ -14,8 +14,8 @@ export const SIZES = [
 
 // المجموعات (Collections)
 export const COLLECTIONS = [
-  { id: 'for-her', name: { en: 'For Her', ar: 'للهوانم' }, image: BASE + 'images/elegant-girl.webp', tagline: { en: 'Soft, sweet & unforgettable', ar: 'ناعمة، حلوة، ومتتنسيش' } },
-  { id: 'for-him', name: { en: 'For Him', ar: 'للرجالة' }, image: BASE + 'images/black-lexus.webp', tagline: { en: 'Bold presence, lasting trail', ar: 'هيبة وثبات وفوحان' } },
+  { id: 'for-her', name: { en: 'For Her', ar: 'حريمي' }, image: BASE + 'images/cat-women.webp', tagline: { en: 'Soft, sweet & unforgettable', ar: 'ناعمة، حلوة، ومتتنسيش' } },
+  { id: 'for-him', name: { en: 'For Him', ar: 'رجالي' }, image: BASE + 'images/cat-men.webp', tagline: { en: 'Bold presence, lasting trail', ar: 'هيبة وثبات وفوحان' } },
   { id: 'ready-to-glow', name: { en: 'Ready to Glow', ar: 'الكوليكشن الجديد' }, image: BASE + 'images/signature.webp', tagline: { en: 'Our newest collection', ar: 'أحدث روايحنا' } },
   { id: 'inspired', name: { en: 'Inspired Icons', ar: 'مستوحاة من العالمية' }, image: BASE + 'images/inspired-collection.webp', tagline: { en: 'Inspired by the scents you love', ar: 'مستوحاة من الروايح اللي بتحبها' } },
   { id: 'oud', name: { en: 'Oud & Oriental', ar: 'عود وشرقي' }, image: BASE + 'images/bottle-classic.webp', tagline: { en: 'Warm, deep & luxurious', ar: 'دافي وعميق وفخم' } },
